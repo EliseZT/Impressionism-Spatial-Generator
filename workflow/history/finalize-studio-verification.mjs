@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import {readFile,writeFile} from "node:fs/promises";
+import {chromium} from "./phase06-build/node_modules/playwright-core/index.mjs";
+const folder="work/studio-foundation-review",manifest=folder+"/verification.json",origin="http://127.0.0.1:2100";
+const v=JSON.parse(await readFile(manifest));
+const editable=JSON.parse(await readFile(folder+"/Editable Harbour Collage.json"));
+const draft=JSON.parse(await readFile(folder+"/Draft Check.json"));
+const saved=await fetch(origin+"/api/projects/"+v.projectId).then(r=>r.json());
+assert.deepEqual(editable.layers,saved.collage.layers);
+const old=editable.layers.find(l=>l.instanceId==="harbour-layer-4"),fresh=draft.layers.find(l=>l.instanceId===old.instanceId);
+assert.equal(fresh.transform.angleDegrees,34);assert.equal(fresh.transform.opacity,.79);
+assert.equal(fresh.zIndex,5);assert.notEqual(fresh.compositionReference.id,old.compositionReference.id);
+assert.notEqual(fresh.audioRecommendation.id,old.audioRecommendation.id);
+assert.equal(saved.spatial.review.display,"artistic");
+const b=await chromium.launch({headless:true});
+const p=await b.newPage({viewport:{width:1480,height:1000}});
+p.setDefaultTimeout(12000);
+try {
+ const errors=[];p.on("pageerror",e=>errors.push(e.message));
+ await p.goto(origin+"/studio/?project="+v.projectId);
+ await p.waitForFunction(()=>!document.getElementById("export-collage").disabled);
+ await p.locator('[data-library="manual"]').click();
+ const card=p.locator(".asset-card").filter({hasText:"Blue boat with beach and reflections"});
+ await card.getByRole("button",{name:"Edit mask"}).click();
+ await p.locator("#fragment-editor").waitFor({state:"visible"});
+ assert.equal(await p.locator("#fragment-context").inputValue(),"9");
+ assert.deepEqual(errors,[]);
+ v.checked=["A","B","C","D","E","F (structured local registration)","G","H"];
+ v.errors=[];
+ v.restart={projectReopened:true,allSevenLayersRestored:true,artisticViewRestored:true,referenceAndSoundDraftRecovered:true,maskReopened:true};
+ v.manualTools={lasso:true,polygon:true,rectangle:true,erase:true,restore:true,undoRedo:true,sourceHashUnchanged:true};
+ await writeFile(manifest,JSON.stringify(v,null,2)+"\n");
+ console.log("All seven layers match the saved project after server restart. Draft changes include transform, order, opacity, reference and sound. Original mask reopened successfully.");
+} finally {await b.close();}

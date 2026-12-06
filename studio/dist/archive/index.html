@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse and search the three source datasets of Inhabiting Perception.">
+  <title>Inhabiting Perception · Dataset Archive</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-page="archive">
+  <div id="masthead"></div>
+  <main id="main" class="shell interior">
+    <header class="page-head">
+      <p class="label blue">Source collections</p>
+      <h1>Dataset Archive</h1>
+      <p>Browse the three collections behind the experiments. Each record includes its source and the attribution available in the local catalog.</p>
+    </header>
+    <nav id="collections" class="collection-tabs" aria-label="Dataset collections"></nav>
+    <section class="filterbar" aria-label="Archive filters">
+      <label class="field search-field">Search records<input id="archive-search" type="search" placeholder="Title, creator or record ID"></label>
+      <label class="field">Category<select id="archive-category" aria-label="Category"><option value="">All categories</option></select></label>
+      <label class="check"><input type="checkbox" id="prototype-only"> Prototype subset</label>
+    </section>
+    <div class="results-head"><p id="archive-count" role="status" aria-live="polite">Loading the recording and artwork indexes…</p><p id="collection-note"></p></div>
+    <section id="record-grid" class="record-grid" aria-label="Dataset records"></section>
+    <nav id="pagination" class="pagination" aria-label="Archive pages"></nav>
+  </main>
+  <div id="footer"></div>
+  <dialog id="record-modal" aria-label="Dataset record">
+    <form method="dialog"><button class="button outline close-dialog" type="submit">Close</button></form>
+    <div id="record-detail"></div>
+  </dialog>
+  <script type="module" src="/assets/archive.js"></script>
+</body>
+</html>

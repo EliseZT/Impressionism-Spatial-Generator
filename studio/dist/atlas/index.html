@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Inspect precomputed composition matches and category-guided ImageBind sound recommendations.">
+  <title>Inhabiting Perception · Atlas</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body data-page="atlas">
+  <div id="masthead"></div>
+  <main id="main" class="shell interior">
+    <header class="page-head">
+      <p class="label blue">Precomputed experiments</p>
+      <h1>Atlas</h1>
+      <p>Trace a painted fragment to its composition references and recommended sound clips.</p>
+    </header>
+    <div class="atlas-layout">
+      <aside class="atlas-menu" aria-label="Fragment browser">
+        <div class="atlas-filter">
+          <label class="field">Find a fragment<input type="search" id="fragment-search" placeholder="Fragment, artist or title"></label>
+          <label class="field">Category<select id="fragment-category" aria-label="Category"><option value="">All categories</option></select></label>
+        </div>
+        <p id="fragment-count" role="status">Loading fragments…</p>
+        <nav id="fragment-list" aria-label="Fragments"></nav>
+      </aside>
+      <section id="atlas-result" aria-label="Selected fragment and recommendations"></section>
+    </div>
+    <section class="studies" id="spatial-studies">
+      <div class="section-heading"><div><p class="label blue">Phase 07</p><h2>Spatial studies</h2></div><p>Fixed-view comparisons from one source collage.</p></div>
+      <div class="study-grid">
+        <a href="/media/studies/composition-comparison.jpg"><img src="/media/studies/composition-comparison.jpg" alt="Four spatial mappings from the same collage" loading="lazy"><strong>Four spatial mappings</strong></a>
+        <a href="/media/studies/matching-comparison.jpg"><img src="/media/studies/matching-comparison.jpg" alt="Computed and random reference compositions compared at fixed views" loading="lazy"><strong>Feature-based and random references</strong></a>
+        <a href="/media/studies/material-comparison.jpg"><img src="/media/studies/material-comparison.jpg" alt="Earlier and enhanced brushwork on the same hybrid composition" loading="lazy"><strong>Chromatic brushwork study</strong></a>
+      </div>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <script type="module" src="/assets/atlas.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+import {chromium} from "./phase06-build/node_modules/playwright-core/index.mjs";
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:1480,height:1020}});
+const host="http://127.0.0.1:2100";
+const digest=async url=>createHash("sha256").update(Buffer.from(await fetch(url).then(r=>r.arrayBuffer()))).digest("hex");
+const source=host+"/api/paintings/painting_024/original";
+const original=await digest(source);
+const btn=id=>page.locator("#"+id);
+try{
+ await page.goto(host+"/studio/");
+ await page.waitForFunction(()=>!document.querySelector("#export-collage").disabled);
+ await page.locator('[data-library="original"]').click();
+ await btn("studio-search").fill("painting_024");
+ await page.locator(".asset-card").first().getByRole("button",{name:"Cut fragment"}).click();
+ const board=btn("fragment-work-mask");
+ const at=async(x,y)=>{const r=await board.boundingBox();return [r.x+x*r.width,r.y+y*r.height];};
+ const drag=async(points)=>{
+   await page.mouse.move(...await at(...points[0]));await page.mouse.down();
+   for(const p of points.slice(1))await page.mouse.move(...await at(...p),{steps:10});
+   await page.mouse.up();
+ };
+ await btn("fragment-tool").selectOption("rectangle");
+ await drag([[.24,.23],[.78,.76]]);
+ await btn("fragment-tool").selectOption("erase");
+ await drag([[.40,.38],[.57,.59]]);
+ await btn("fragment-tool").selectOption("restore");
+ await drag([[.46,.41],[.47,.48]]);
+ await btn("fragment-undo").click();await btn("fragment-redo").click();
+ await btn("fragment-tool").selectOption("polygon");
+ for(const [x,y] of [[.17,.42],[.30,.60],[.14,.74]])await page.mouse.click(...await at(x,y));
+ await btn("fragment-complete").click();
+ await btn("fragment-tool").selectOption("lasso");
+ await drag([[.67,.68],[.76,.84],[.77,.80],[.84,.69],[.73,.63],[.67,.68]]);
+ await btn("fragment-name").fill("Manual tool verification");
+ await btn("fragment-status").filter({hasText:"Mask ready."}).waitFor();
+ await page.screenshot({path:"work/studio-foundation-review/Fragment Editor.png"});
+ await btn("fragment-save").click();
+ await page.waitForFunction(()=>document.querySelector("#studio-status").textContent.includes("Saved Manual tool verification"));
+ const all=await fetch(host+"/api/assets").then(r=>r.json());
+ const asset=all.filter(row=>row.name==="Manual tool verification").at(-1);
+ assert.deepEqual(asset.recipe.operations.map(r=>r.tool),["rectangle","brush","brush","polygon","lasso"]);
+ assert.equal(asset.recipe.operations[1].subtract,true);assert.equal(asset.recipe.operations[2].subtract,false);
+ assert.equal(asset.sourceSHA256,original);
+ assert.equal(await digest(source),original);
+ console.log("Manual tools exercised in browser; server persisted editable operations and the original SHA-256 stayed identical.");
+}finally{await browser.close();}

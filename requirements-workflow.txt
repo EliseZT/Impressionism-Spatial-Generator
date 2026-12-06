@@ -1,0 +1,21 @@
+# Research notebooks and offline extraction. Choose PyTorch wheels for your CPU/CUDA platform.
+jupyterlab
+ipykernel
+requests
+pandas
+Pillow
+numpy
+scipy
+opencv-python-headless
+scikit-image
+matplotlib
+tqdm
+librosa
+soundfile
+torch
+torchvision
+torchaudio
+transformers
+accelerate
+# Optional: SAM/SAM2 checkpoints, ImageBind upstream install, FFmpeg and Chromium.
+

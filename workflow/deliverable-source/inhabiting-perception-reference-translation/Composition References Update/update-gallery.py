@@ -1,0 +1,49 @@
+from argparse import ArgumentParser
+from datetime import datetime
+from hashlib import sha256
+from pathlib import Path
+from shutil import copy2
+import json
+import os
+
+here = Path(__file__).resolve().parent
+parser = ArgumentParser()
+parser.add_argument("--target", type=Path, default=Path("D:/桌面/skills/workflow demo/Local Reference Studio"))
+target = parser.parse_args().target.resolve()
+manifest = json.loads((here / "manifest.json").read_text(encoding="utf8"))
+pending = []
+for name, data in manifest.items():
+    current = (target / name).resolve()
+    staged = here / "files" / name
+    if not current.is_relative_to(target) or not current.is_file():
+        raise SystemExit("Missing expected Studio file: " + str(current))
+    digest = sha256(current.read_bytes()).hexdigest()
+    if sha256(staged.read_bytes()).hexdigest() != data["updated"]:
+        raise SystemExit("The extracted patch failed its checksum: " + name)
+    if digest == data["updated"]:
+        continue
+    if digest not in data["accepted"]:
+        raise SystemExit("Preserved a locally edited file. No changes made: " + str(current))
+    pending.append((name, current, staged))
+if not pending:
+    print("The Composition references update is already installed.")
+    raise SystemExit
+backup = target / datetime.now().strftime("Gallery backup %Y%m%d-%H%M%S-%f")
+for name, current, _ in pending:
+    saved = backup / name
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    copy2(current, saved)
+replaced = []
+try:
+    for name, current, staged in pending:
+        temporary = current.with_name("." + current.name + ".gallery-update")
+        copy2(staged, temporary)
+        os.replace(temporary, current)
+        replaced.append((name, current))
+except OSError:
+    for name, current in reversed(replaced):
+        copy2(backup / name, current)
+    raise
+print("Updated: " + str(target))
+print("Backup: " + str(backup))
+print("Refresh Studio with Ctrl+F5.")

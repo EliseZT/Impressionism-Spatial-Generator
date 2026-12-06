@@ -1,0 +1,60 @@
+.studio-spatial{margin-top:24px;scroll-margin-top:18px;padding:clamp(12px,1.5vw,20px)}
+.studio-spatial [hidden],.studio-spatial[hidden]{display:none}
+.spatial-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid #d7d7ce}
+.spatial-heading h2{margin:0;font-size:1.62rem}
+.spatial-heading p{margin:.4rem 0 0}
+.spatial-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,290px);gap:18px;margin-top:16px}
+.spatial-scene{min-width:0}
+.spatial-bar,.spatial-mode,.spatial-metrics{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px}
+.spatial-bar,.spatial-metrics{justify-content:space-between}
+.spatial-mode{gap:5px}
+.spatial-bar label,.spatial-mode button,.spatial-metrics,.spatial-controls label{font-size:.875rem}
+.spatial-mode button,#spatial-reset-walk{background:#fff;border:1px solid #d0d1c8;color:#242621;padding:6px 9px;font:inherit;font-size:.875rem;cursor:pointer}
+.spatial-mode button[aria-pressed=true]{background:#e5e8ff;border-color:#929bee;color:#222f84}
+.spatial-mode button:disabled{opacity:.5;cursor:default}
+#spatial-viewport{height:clamp(365px,60vh,680px);margin-top:8px;background:#e7eee7;overflow:hidden}
+#spatial-viewport canvas{display:block;width:100%;height:100%;touch-action:none}
+#spatial-viewport canvas:focus-visible{outline:2px solid #3949be;outline-offset:-2px}
+.spatial-metrics{padding:8px 0;border-bottom:1px solid #e1e1d8;color:#4a5149}
+#spatial-walk-controls{display:grid;gap:8px;padding-top:10px}
+#spatial-walk-controls p{font-size:.875rem;margin:0}
+#spatial-position{font-size:.81rem;color:#45564a;font-variant-numeric:tabular-nums}
+.spatial-controls{border-left:1px solid #d7d7ce;padding-left:15px;min-width:0}
+.spatial-controls h3{font-size:1rem;margin:0 0 .65rem}
+.spatial-controls .field{margin-bottom:10px}
+.spatial-controls select,.spatial-controls input{max-width:100%}
+.spatial-range{display:grid;grid-template-columns:1fr auto;gap:3px;margin-bottom:7px}
+.spatial-range input{grid-column:1/-1;width:100%;margin:0;accent-color:#3244c3}
+.spatial-range output{font-variant-numeric:tabular-nums;color:#444e75}
+#spatial-inspection{margin-top:14px;border-top:1px solid #d7d7ce;padding-top:11px}
+#spatial-coordinates fieldset{border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:8px 0 0;padding:0;min-width:0}
+#spatial-coordinates legend,#spatial-coordinates label{font-size:.81rem}
+#spatial-coordinates input{display:block;width:100%;font:inherit;padding:4px;border:1px solid #c5c9c4}
+#spatial-object-source{overflow-wrap:anywhere;margin:8px 0 0}
+.spatial-atmosphere{border-top:1px solid #d7d7ce;padding:9px 0 0}
+.spatial-atmosphere summary{cursor:pointer;font-size:.95rem;font-weight:650;margin-bottom:8px}
+.spatial-sound{border-top:1px solid #d7d7ce;margin-top:19px;padding-top:16px}
+.spatial-sound h3{font-size:1.3rem;margin:0}
+.sound-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px;padding-top:13px}
+.sound-assignment,.sound-mix{min-width:0}
+.sound-source-row{display:flex;gap:8px;align-items:end;margin-bottom:7px}
+.sound-source-row .field{flex:1;min-width:0}
+.sound-source-row button{white-space:nowrap}
+.sound-assignment select{min-width:0;width:100%}
+.sound-distance{display:flex;align-items:center;gap:8px;font-size:.87rem;margin-top:7px}
+#sound-meter{width:92px;accent-color:#3244c3}
+#sound-credits{margin:7px 0 0;overflow-wrap:anywhere}
+@media(max-width:850px){
+  .spatial-grid{grid-template-columns:1fr;gap:14px}
+  .spatial-controls{border-left:0;border-top:1px solid #d7d7ce;padding:13px 0 0}
+}
+@media(max-width:520px){
+  .spatial-heading{align-items:start;flex-direction:column}
+  #spatial-viewport{height:365px}
+  .sound-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sound-source-row{align-items:stretch;flex-direction:column}
+}
+.art-check{display:block;margin:7px 0;font-size:.85rem}
+#spatial-art-controls .field,#spatial-override-controls .spatial-range{margin-top:8px}
+#spatial-material-override input[type=color]{width:3rem;height:1.8rem;padding:1px}
+#spatial-material-source{overflow-wrap:anywhere}

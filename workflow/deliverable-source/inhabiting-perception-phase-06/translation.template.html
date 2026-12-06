@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D-to-3D Spatial Translation</title>
+<style>/* CSS_BUNDLE */</style>
+</head>
+<body>
+  <header class="bar">
+    <div><span class="label">Inhabiting Perception</span><a href="Spatial%20Grammar%20Lab.html">Spatial Grammar Lab</a></div>
+    <div class="tools">
+      <button type="button" id="import">Import Collage JSON</button><input id="upload" type="file" accept=".json,application/json" hidden>
+      <button type="button" class="primary" id="export">Export translation</button>
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <div><p class="label">Spatial Grammar · Phase 06</p><h1>2D-to-3D Spatial Translation</h1>
+      <p>Carry the collage into plan. Assign independent heights and inspect how decks overlap and connect.</p></div>
+      <button type="button" id="restore">Restore study collage</button>
+    </header>
+    <p id="status" role="status"></p>
+    <section class="workspace">
+      <section class="panel plan">
+        <div class="panel-head"><div><h2>2D footprint</h2><p>Scaled crop rectangles in plan</p></div></div>
+        <canvas id="plan" width="540" height="500" aria-label="Two-dimensional fragment footprints"></canvas>
+        <p class="caption">Select a footprint or its row to inspect the same deck in 3D.</p>
+      </section>
+      <section class="panel space">
+        <div class="panel-head"><div><h2>3D elevation</h2><p>Decks, supports and cross-level relationships</p></div>
+          <div class="views">
+            <button type="button" data-view="axon" aria-pressed="true">Axon</button>
+            <button type="button" data-view="section" aria-pressed="false">Elevation</button>
+            <button type="button" data-view="top" aria-pressed="false">Plan</button>
+          </div>
+        </div>
+        <div id="viewport" aria-label="Three-dimensional translated collage"></div>
+        <div class="space-foot"><span id="view-guide">Drag to orbit · Scroll to zoom</span><strong id="summary"></strong></div>
+      </section>
+      <aside class="panel controls">
+        <div class="panel-head"><div><h2>Translation rules</h2><p>Plan and elevation are independent</p></div></div>
+        <div class="rule-body">
+          <label class="select-label">Elevation order<select id="assignment"><option value="order">Collage layer order</option><option value="depth">Collage position</option></select></label>
+          <div id="sliders"></div>
+          <div id="switches">
+            <label><input id="supports" type="checkbox" checked> Ground supports</label>
+            <label><input id="transitions" type="checkbox" checked> Stepped links</label>
+            <label><input id="projections" type="checkbox" checked> Vertical guides</label>
+          </div>
+          <div id="selected-deck" class="selection">
+            <p class="label">Selected deck</p><p id="selected-name"></p>
+            <label class="select-label">Elevation level<select id="level" aria-label="Elevation level"></select></label>
+            <p id="selected-metric"></p>
+          </div>
+        </div>
+      </aside>
+    </section>
+    <section class="review">
+      <div class="panel table-panel">
+        <div class="panel-head"><div><h2>Deck elevations</h2><p>Measured from ground to deck top</p></div></div>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Fragment</th><th scope="col">Level</th><th scope="col">Top</th><th scope="col">Footprint</th></tr></thead><tbody id="decks"></tbody></table></div>
+      </div>
+      <aside class="panel relations">
+        <div class="panel-head"><div><h2>Vertical relationships</h2><p>Computed from footprint intersections and deck heights</p></div></div>
+        <div id="relations"></div>
+      </aside>
+    </section>
+  </main>
+<script>/* JS_BUNDLE */</script>
+</body>
+</html>

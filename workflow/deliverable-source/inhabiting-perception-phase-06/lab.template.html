@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial Grammar Lab</title>
+<style>
+/* CSS_BUNDLE */
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><p>Inhabiting Perception</p><strong>Spatial Grammar Lab</strong></div></div>
+  <div class="actions">
+    <a class="action secondary translation-link" href="2D-to-3D%20Spatial%20Translation.html">2D-to-3D Translation</a>
+    <button class="action secondary" id="import" type="button">Import settings</button><input type="file" id="load" accept=".json,application/json" hidden>
+    <button class="action primary" id="save" type="button">Export settings</button>
+  </div>
+</header>
+<main class="layout">
+  <section class="scene" aria-labelledby="scene-title">
+    <div class="scene-head">
+      <div><p class="eyebrow" id="family"></p><h1 id="scene-title"></h1><p id="description"></p></div>
+      <div class="view-tools" aria-label="Camera controls">
+        <div class="segmented" id="views">
+          <button class="active" type="button" data-view="axon" aria-pressed="true">Axon</button>
+          <button type="button" data-view="plan" aria-pressed="false">Plan</button>
+          <button type="button" data-view="eye" aria-pressed="false">Eye level</button>
+        </div>
+        <button type="button" class="icon-button" id="snapshot" aria-label="Export PNG" title="Export PNG">PNG</button>
+      </div>
+    </div>
+    <div id="viewport" role="region" aria-label="Interactive three-dimensional geometry preview">
+      <div id="webgl-error" hidden></div>
+      <span class="view-label">Drag to orbit · Scroll to zoom</span>
+      <button type="button" class="grid-button" id="grid" aria-pressed="true">Grid on</button>
+    </div>
+    <div class="metrics">
+      <div><span>Elements</span><strong id="elements">–</strong></div>
+      <div><span>Clear passage at ground</span><strong id="passage">–</strong></div>
+      <div><span>Axis rotation</span><strong id="heading">–</strong></div>
+      <div><span>Curved centerline samples</span><strong id="samples">–</strong></div>
+    </div>
+    <div id="source" class="source" hidden>
+      <div><p class="eyebrow">Source study</p><h2 id="study-title"></h2><p id="study-properties"></p></div>
+      <figure><img id="fragment-image" alt=""><figcaption id="fragment-id"></figcaption></figure>
+      <figure><img id="reference-image" alt=""><figcaption id="reference-id"></figcaption></figure>
+    </div>
+  </section>
+  <aside class="controls" aria-label="Geometry controls">
+    <section class="control-section">
+      <h2>Geometry generator</h2>
+      <div id="generators" class="generators"></div>
+    </section>
+    <section class="control-section study-control">
+      <label for="study">Source study</label>
+      <select id="study"></select>
+    </section>
+    <section class="control-section">
+      <div class="section-head"><h2>Parameters</h2><button id="reset" class="text-button" type="button">Reset</button></div>
+      <div id="sliders"></div>
+      <label class="seed" for="seed">Field seed<input id="seed" type="number" min="0" max="999999" step="1"></label>
+    </section>
+    <details class="control-section rules" open>
+      <summary>Relational rules</summary>
+      <div id="rules"></div>
+    </details>
+    <p id="status" class="status" role="status"></p>
+  </aside>
+</main>
+<script>
+/* JS_BUNDLE */
+</script>
+</body>
+</html>

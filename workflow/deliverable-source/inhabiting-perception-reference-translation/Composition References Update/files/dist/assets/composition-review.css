@@ -1,0 +1,47 @@
+.composition-review{padding:1px 0 21px;margin-bottom:19px;border-bottom:1px solid #d7d7ce}
+.composition-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.composition-heading h2{margin:.2rem 0 0;font-size:clamp(1.5rem,3vw,2.15rem)}
+.composition-heading .label{margin:0}
+.composition-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:start}
+.composition-tiles figure{margin:0;border:1px solid #d9d9cf;min-width:0;background:#f9f8f1}
+.composition-tiles svg{display:block;width:100%;height:clamp(118px,19vw,256px);background:#eeeee5}
+.composition-tiles figcaption{border-top:1px solid #d9d9cf;padding:8px 10px;min-height:3.8rem}
+.composition-tiles figcaption span{display:block;font-size:.78rem;color:#4f554d;overflow-wrap:anywhere}
+.composition-references{border:1px solid #d9d9cf;background:#f9f8f1;min-width:0}
+.composition-references header{padding:7px 10px;border-bottom:1px solid #d9d9cf;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+#composition-reference-count{color:#4f554d;font-size:.77rem}
+#composition-reference-list{list-style:none;margin:0;padding:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#composition-reference-list li:only-child{grid-column:1/-1}
+.composition-reference-card{height:100%;width:100%;background:#fcfbf5;border:1px solid #d9d9cf;padding:0;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.composition-reference-card[aria-pressed=true]{border-color:#4356b0;outline:1px solid #4356b0;outline-offset:-1px;background:#f0f1fc}
+.composition-reference-card:focus-visible{outline:2px solid #3044cb;outline-offset:1px}
+.composition-reference-image{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;height:clamp(65px,7vw,102px);width:100%;background:#eeeee5;color:#4f554d;text-align:center;padding:3px;font-size:.73rem;overflow:hidden}
+.composition-reference-image img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.composition-reference-text{display:grid;gap:2px;padding:4px 5px 6px;font-size:.73rem;line-height:1.25;overflow-wrap:anywhere}
+.composition-reference-source{color:#4b554d;font-size:.69rem}
+.composition-reference-note{padding:0 8px 7px;margin:0;color:#4f554d;font-size:.75rem}
+.composition-curation{display:grid;grid-template-columns:minmax(190px,1fr) minmax(260px,1.6fr);gap:18px;margin-top:13px}
+.composition-curation h3{font-size:1rem;margin:0 0 6px}
+.composition-variants{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.composition-variants button{font:inherit;font-size:.87rem;cursor:pointer;background:#fff;border:1px solid #d0d1c8;color:#242621;padding:6px 9px}
+.composition-variants button[aria-pressed=true]{background:#e5e8ff;border-color:#929bee;color:#222f84}
+.composition-curation select{max-width:100%;margin-bottom:8px}
+.composition-curation dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;margin:5px 0 8px;font-size:.81rem}
+.composition-curation dl div{display:flex;justify-content:space-between;gap:4px;border-bottom:1px solid #e3e3d9;padding:3px 0}
+.composition-curation dd{margin:0;text-align:right;font-weight:650}
+.composition-curation summary{font-size:.83rem;cursor:pointer;color:#3044cb}
+#composition-status{margin:7px 0 0}
+.composition-inspector{border-top:1px solid #d9d9cf;margin-top:12px;padding-top:8px;font-size:.88rem}
+.composition-inspector summary{cursor:pointer;font-weight:650;color:#3044cb}
+#composition-local-traces{display:block;width:100%;height:155px;background:#f0eee4}
+.composition-table{overflow:auto;margin-top:8px}
+.composition-table table{border-collapse:collapse;width:100%;font-size:.78rem}
+.composition-table th,.composition-table td{text-align:left;padding:5px 8px;border-bottom:1px solid #d9d9cf;white-space:nowrap}
+.composition-inspector li{padding-block:2px}
+#composition-apply{margin:6px 0 0 8px}
+@media(max-width:640px){
+  .composition-tiles{grid-template-columns:minmax(0,1fr)}
+  .composition-tiles figure svg{height:205px}
+  .composition-reference-image{height:96px}
+  .composition-curation{grid-template-columns:minmax(0,1fr);gap:10px}
+}

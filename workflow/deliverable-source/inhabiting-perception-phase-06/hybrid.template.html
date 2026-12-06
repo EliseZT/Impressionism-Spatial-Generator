@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spatial Grammar Lab · Hybrid Generation</title>
+<style>/* CSS_BUNDLE */</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><p>Inhabiting Perception</p><strong>Spatial Grammar Lab</strong></div></div>
+  <div class="actions">
+    <a class="action secondary translation-link" href="2D-to-3D%20Spatial%20Translation.html">2D-to-3D Translation</a>
+    <button class="action secondary" id="import-project" type="button">Import collage or settings</button>
+    <button class="action primary" id="save-project" type="button">Save configuration</button>
+    <input id="project-file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main class="hybrid-shell">
+  <header class="hybrid-title">
+    <div><p class="eyebrow">Phase 06 · Spatial Grammar</p><h1>Hybrid Spatial Grammar</h1>
+      <p>Combine planar composition with vertical structure, suspended elements, and continuous voids.</p></div>
+    <div id="source-badge"></div>
+  </header>
+  <section class="composition-panel" aria-label="Composition reference">
+    <figure><div class="tile-visual"><canvas id="collage-preview" width="490" height="220" aria-label="Original user collage"></canvas></div>
+      <figcaption><strong>Original collage</strong><span id="collage-meta"></span></figcaption></figure>
+    <figure><div class="tile-visual"><img id="reference-image" alt=""></div>
+      <figcaption><strong id="reference-title">Matched reference</strong><span id="reference-score"></span></figcaption></figure>
+    <figure><div class="tile-visual"><canvas id="diagram" width="490" height="220" aria-label="Extracted geometric composition"></canvas></div>
+      <figcaption><strong>Extracted geometric composition</strong><span>Reference contours and measured axis</span></figcaption></figure>
+    <div class="composition-controls">
+      <label for="reference-focus">Reference focus</label><select id="reference-focus"></select>
+      <details><summary>Detected composition features</summary><div id="feature-table"></div></details>
+    </div>
+  </section>
+  <section class="hybrid-workspace" aria-label="Spatial generation controls">
+    <aside class="work-panel generator-panel">
+      <div class="work-heading"><div><h2>Geometry generators</h2><p>Enable multiple families</p></div></div>
+      <div id="generator-list"></div>
+      <div id="generator-controls"></div>
+    </aside>
+    <section class="work-panel model-panel" aria-labelledby="model-title">
+      <header class="work-heading">
+        <div><h2 id="model-title">Interactive 3D composition</h2><p id="view-hint">Orbit · Pan · Zoom</p></div>
+        <button class="small-button" id="save-png" type="button">Export PNG</button>
+      </header>
+      <div class="viewport-tools">
+        <label>View<select id="camera-view"></select></label>
+        <label id="section-control" hidden>Section cut Z<input id="section-value" type="range" min="-12" max="12" step=".1" value=".5"></label>
+        <label><input id="wireframe" type="checkbox"> Wireframe</label>
+        <label><input id="grid" type="checkbox" checked> Grid</label>
+        <label><input id="axes" type="checkbox"> XYZ</label>
+        <label><input id="void-guides" type="checkbox" checked> Void guides</label>
+      </div>
+      <div class="viewport-tools paint-tools">
+        <label>Material<select id="material-finish"></select></label>
+        <label id="brush-control">Brushwork intensity
+          <input id="brush-strength" type="range" min="0" max="1" step=".05" value=".8">
+          <output id="brush-value" for="brush-strength">80%</output>
+        </label>
+        <span id="paint-swatches" aria-label="Colours sampled from collage layers"></span>
+      </div>
+      <div id="hybrid-view"></div>
+      <div class="model-metrics" id="model-metrics"></div>
+      <section class="object-panel" aria-label="Object editing">
+        <div class="object-top">
+          <label for="object-selector">Object</label><select id="object-selector"></select>
+          <div class="mode-buttons" aria-label="Transform mode">
+            <button type="button" data-transform="translate" aria-pressed="true">Move</button>
+            <button type="button" data-transform="rotate" aria-pressed="false">Rotate</button>
+            <button type="button" data-transform="scale" aria-pressed="false">Scale</button>
+          </div>
+        </div>
+        <div id="object-values"></div>
+        <p id="object-source"></p>
+      </section>
+    </section>
+    <aside class="work-panel rule-panel">
+      <div class="work-heading"><div><h2>Spatial grammar</h2><p>Projection and relative influence</p></div></div>
+      <div class="rule-pad">
+        <label class="hybrid-field">Depth interpretation<select id="projection"></select></label>
+        <details open><summary>Hybrid influences</summary><div id="global-controls"></div></details>
+        <details><summary>Planar rules</summary><div id="planar-rules"></div></details>
+        <details open><summary>Volumetric rules</summary><div id="volumetric-rules"></div></details>
+        <div id="rule-controls"></div>
+      </div>
+    </aside>
+  </section>
+  <section class="work-panel generation-panel">
+    <div class="work-heading"><div><h2>Generation and variations</h2><p>Keep the input and rules, then compare seeded proposals.</p></div></div>
+    <div class="run-actions">
+      <label class="seed-label" for="seed">Seed<input id="seed" type="number" min="0" max="999999"></label>
+      <button id="generate" type="button">Generate space</button><button id="regenerate" type="button">Regenerate</button>
+      <button id="variations" type="button">Generate variations</button>
+      <button id="lock" type="button" disabled>Lock selected element</button>
+      <button id="reset" type="button">Reset parameters</button>
+      <button id="handoff" class="accent" type="button">Export Phase 07 input</button>
+    </div>
+    <p id="generation-status" role="status"></p>
+    <div id="variant-list"></div>
+  </section>
+  <details class="work-panel matrix-panel"><summary>Planar-to-volumetric rule matrix</summary><div id="mapping-matrix"></div></details>
+</main>
+<script>/* JS_BUNDLE */</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inhabiting Perception · Dataset Credits</title>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <div id="masthead"></div>
+  <main id="main" class="shell studio-main">
+    <header class="intro-copy">
+      <h1>Dataset Credits</h1>
+      <p>Source, creator and recorded rights for the artwork and screened audio used in the Studio.</p>
+      <p><a class="inline-link" href="/data/asset-attribution.json" download>Download the attribution manifest</a></p>
+    </header>
+    <div class="actions">
+      <label class="field">Collection<select id="credit-collection">
+        <option value="impressionist">Impressionist Paintings</option>
+        <option value="abstract">Abstract Composition</option>
+        <option value="audio">Natural Landscape Audio</option>
+      </select></label>
+      <label class="field">Find a record<input type="search" id="credit-search" placeholder="Artwork, creator or ID"></label>
+    </div>
+    <p id="credit-count" role="status"></p>
+    <ul id="credit-list"></ul>
+    <button class="button outline" type="button" id="credit-more" hidden>Show more</button>
+    <p>Software notices are available for <a class="inline-link" href="/assets/vendor/FABRIC-LICENSE.txt">Fabric.js</a>
+      and <a class="inline-link" href="/assets/vendor/THREE-LICENSE.txt">Three.js</a>.</p>
+  </main>
+  <div id="footer"></div>
+  <script type="module" src="/assets/credits.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "inhabiting-perception-spatial-studio",
+  "private": true,
+  "scripts": {
+    "build": "node build-spatial.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

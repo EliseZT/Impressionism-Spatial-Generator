@@ -1,0 +1,4 @@
+Inhabiting Perception · Local Production Release
+Launch Start Studio.cmd and use My Projects for the validation cases.
+Dataset Credits is linked in the website footer.
+See DEPLOYMENT.md for installation, data paths, backups and release scope.

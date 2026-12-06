@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Arrange real painting fragments and attach precomputed visual and audio references.">
+  <title>Inhabiting Perception · Collage Studio</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/studio.css">
+  <link rel="stylesheet" href="/assets/studio-spatial.css">
+  <link rel="stylesheet" href="/assets/composition-review.css">
+</head>
+<body data-page="studio">
+  <div id="masthead"></div>
+  <main id="main" class="shell studio-main">
+    <header class="studio-head">
+      <div>
+        <p class="label blue">Working canvas</p>
+        <h1>Collage Studio</h1>
+        <p>Arrange painting fragments and choose the images and sounds that accompany them.</p>
+      </div>
+      <div class="actions studio-actions">
+        <button class="button outline" id="clear-canvas" type="button" disabled>Clear canvas</button>
+        <button class="button outline" id="export-collage" type="button" disabled>Export JSON</button>
+        <button class="button fill" id="generate-spatial" type="button" disabled>Generate 3D space</button>
+      </div>
+    </header>
+    <div class="studio-grid">
+      <section class="studio-panel studio-library" aria-labelledby="library-title">
+        <h2 id="library-title">Fragment library</h2>
+        <div class="library-fields">
+          <label class="field">Search<input id="studio-search" type="search" placeholder="Title or fragment ID"></label>
+          <label class="field">Category<select id="studio-category" aria-label="Fragment category"><option value="">All categories</option></select></label>
+        </div>
+        <p id="library-count" class="studio-meta" role="status">Loading fragments…</p>
+        <div id="library-list" aria-label="Available fragments"></div>
+      </section>
+      <section class="studio-panel studio-workspace" aria-labelledby="canvas-title">
+        <div class="studio-panel-head">
+          <div><h2 id="canvas-title">Canvas</h2><p class="studio-meta">960 × 680 px</p></div>
+          <div class="actions">
+            <button class="button outline" type="button" id="open-crop" disabled>Crop</button>
+            <button class="button outline" type="button" id="delete-layer" disabled>Delete</button>
+          </div>
+        </div>
+        <div class="artboard-shell">
+          <div id="artboard" tabindex="0" aria-label="Collage canvas. Use arrow keys to move the selected layer.">
+            <canvas id="collage-canvas" width="960" height="680"></canvas>
+            <p id="empty-canvas" class="canvas-empty">Choose a fragment from the library to start.</p>
+          </div>
+        </div>
+        <div class="workspace-foot">
+          <p class="studio-meta">Drag to move. Use corner handles to scale and the top handle to rotate.</p>
+          <p id="studio-status" class="studio-meta" role="status"></p>
+        </div>
+        <section class="studio-layers" aria-labelledby="layers-title">
+          <div class="studio-panel-head">
+            <h2 id="layers-title">Layers</h2>
+            <div class="actions">
+              <button type="button" class="button outline" id="layer-front" disabled>Forward</button>
+              <button type="button" class="button outline" id="layer-back" disabled>Backward</button>
+            </div>
+          </div>
+          <ol id="layer-list" aria-label="Layers from front to back"></ol>
+        </section>
+      </section>
+      <aside class="studio-panel studio-inspector" aria-labelledby="inspector-title">
+        <h2 id="inspector-title">Selection</h2>
+        <div id="empty-inspector"><p class="studio-meta">Select a fragment to edit its properties and matches.</p></div>
+        <div id="active-inspector" hidden>
+          <div class="selection-title"><strong id="selected-name"></strong><p id="selected-id" class="studio-meta"></p></div>
+          <div class="transform-controls">
+            <label class="field">Rotation (°)<input id="layer-rotation" type="number" step="1"></label>
+            <label class="field">Scale (%)<input id="layer-scale" type="number" min="5" max="600" step="1"></label>
+            <label class="field opacity-field"><span>Opacity <output id="opacity-value">100%</output></span><input id="layer-opacity" type="range" min="0" max="100" step="1"></label>
+          </div>
+          <section class="inspector-section">
+            <h3>Composition reference</h3>
+            <label class="field sr-only-label">Select a reference<select id="studio-reference" aria-label="Composition reference"></select></label>
+            <div id="reference-detail"></div>
+          </section>
+          <section class="inspector-section">
+            <h3>Sound recommendation</h3>
+            <label class="field sr-only-label">Select a sound<select id="studio-audio" aria-label="Sound recommendation"></select></label>
+            <div id="sound-detail"></div>
+          </section>
+          <div id="studio-atlas-link"></div>
+        </div>
+      </aside>
+    </div>
+    <section class="studio-panel studio-spatial" id="spatial-studio" aria-labelledby="spatial-title" hidden>
+      <section class="composition-review" aria-labelledby="composition-title">
+        <header class="composition-heading">
+          <div>
+            <p class="label blue">Collage translation</p>
+            <h2 id="composition-title">Constructivist Composition</h2>
+          </div>
+          <a href="#spatial-title" class="inline-link">View 3D scene</a>
+        </header>
+        <div class="composition-tiles">
+          <figure>
+            <svg id="composition-source" role="img" aria-label="Collage positions, proportions and sampled colours"></svg>
+            <figcaption><strong>Source footprints</strong><span>Positions, scale, rotation and layer order</span></figcaption>
+          </figure>
+          <section class="composition-references" aria-labelledby="composition-reference-title">
+            <header><strong id="composition-reference-title">Composition references</strong>
+              <span id="composition-reference-count"></span></header>
+            <ul id="composition-reference-list"></ul>
+          </section>
+          <figure>
+            <svg id="composition-diagram" role="img" aria-label="Abstract geometry, dominant and secondary axes, and negative space"></svg>
+            <figcaption><strong>Unified composition</strong><span>Local traces, shared axes, links and protected negative space</span></figcaption>
+          </figure>
+        </div>
+        <div class="composition-curation">
+          <div>
+            <h3>Curate the composition</h3>
+            <div class="composition-variants" aria-label="Composition interpretation">
+              <button type="button" data-composition-variant="faithful" aria-pressed="false">Collage-led</button>
+              <button type="button" data-composition-variant="balanced" aria-pressed="true">Balanced</button>
+              <button type="button" data-composition-variant="prototype" aria-pressed="false">Prototype-led</button>
+            </div>
+            <label class="field">Inspect source module<select id="composition-prototype"></select></label>
+            <label class="field">Dominant source<select id="composition-dominant"></select></label>
+            <label class="field">Spatial prototype<select id="composition-primary"></select></label>
+            <label><input id="composition-show-skeleton" type="checkbox" checked> Show shared axes and links</label>
+            <button class="button fill" id="composition-apply" type="button" disabled>Apply composition to 3D</button>
+            <p id="composition-status" class="studio-meta" role="status"></p>
+          </div>
+          <div>
+            <h3>Composition evaluation</h3>
+            <dl id="composition-evaluation"></dl>
+            <p id="composition-prototype-score" class="studio-meta"></p>
+            <details>
+              <summary>Feature evidence</summary>
+              <dl id="composition-features"></dl>
+            </details>
+          </div>
+        </div>
+        <details class="composition-inspector">
+          <summary>Local geometry and hierarchy</summary>
+          <div class="composition-curation">
+            <svg id="composition-local-traces" role="img" aria-label="Extracted geometry of the selected artwork"></svg>
+            <div>
+              <label class="field">Module role<select id="composition-module-role">
+                <option value="auto">Automatic</option><option value="dominant">Dominant</option>
+                <option value="supporting">Supporting</option><option value="accent">Accent</option>
+              </select></label>
+              <label class="field">Module weight<input id="composition-module-weight" type="number" min=".35" max="1.75" step=".05" value="1"></label>
+              <label><input id="composition-lock-core" type="checkbox"> Lock module footprint and angle</label>
+            </div>
+          </div>
+          <div class="composition-table"><table><thead><tr><th>Fragment</th><th>Assigned artwork</th><th>Hierarchy</th><th>Dominance</th><th>Spatial role</th><th>Links</th></tr></thead>
+            <tbody id="composition-hierarchy"></tbody></table></div>
+        </details>
+        <details class="composition-inspector">
+          <summary>Design influences and layer translation</summary>
+          <div class="composition-curation">
+            <div>
+              <label class="field">Secondary prototype<select id="composition-secondary"></select></label>
+              <label class="field">Layer translation<select id="composition-layer-mode">
+                <option value="automatic">Automatic</option><option value="depth">Depth-based</option>
+                <option value="height">Height-based</option><option value="nested">Nested</option><option value="hybrid">Hybrid</option>
+              </select></label>
+              <div id="composition-weights"></div>
+            </div>
+            <div id="composition-design-controls"></div>
+          </div>
+        </details>
+        <details class="composition-inspector">
+          <summary>Online reference analysis</summary>
+          <ul id="composition-precedents"></ul>
+        </details>
+      </section>
+      <header class="spatial-heading">
+        <div>
+          <h2 id="spatial-title">Spatial Studio</h2>
+          <p id="spatial-status" class="studio-meta" role="status"></p>
+        </div>
+        <div class="actions">
+          <a class="button outline" href="#canvas-title">Return to collage</a>
+          <button class="button outline" id="spatial-restore" type="button">Restore spatial JSON</button>
+          <input id="spatial-file" type="file" accept=".json,application/json" hidden>
+          <button class="button outline" id="spatial-export" type="button">Export spatial JSON</button>
+        </div>
+      </header>
+      <div class="spatial-grid">
+        <div class="spatial-scene">
+          <div class="spatial-bar">
+            <div class="spatial-mode" aria-label="Camera mode">
+              <button id="spatial-orbit" type="button" aria-pressed="true">Orbit</button>
+              <button id="spatial-walk" type="button" aria-pressed="false">First person</button>
+            </div>
+            <div class="actions">
+              <label>Camera <select id="spatial-camera">
+                <option value="Perspective">Perspective</option><option value="Orthographic">Orthographic</option>
+                <option value="Top">Plan</option><option value="Front">Front</option>
+                <option value="Side">Side</option><option value="Section">Section</option>
+              </select></label>
+              <label id="spatial-section-control" hidden>Section Z <input id="spatial-section" type="range" min="-12" max="12" step=".1" value=".5"></label>
+              <label><input id="spatial-guides" type="checkbox" checked> Spatial guides</label>
+              <a class="inline-link" href="#sound-title">Spatial sound</a>
+            </div>
+          </div>
+          <div id="spatial-viewport"></div>
+          <div class="spatial-metrics">
+            <span id="spatial-metrics"></span>
+            <span id="spatial-passage"></span>
+          </div>
+          <div id="spatial-walk-controls" hidden>
+            <p id="spatial-walk-help">Drag to look. Use WASD to move, or the on-screen controls. Press Esc to return to Orbit.</p>
+            <div class="spatial-bar">
+              <label><input id="spatial-flight" type="checkbox"> Allow vertical movement (E / Q)</label>
+              <button id="spatial-reset-walk" type="button">Return to entrance</button>
+              <span id="spatial-position"></span>
+            </div>
+            <div class="spatial-mode" aria-label="Movement controls">
+              <button data-walk="forward" type="button">Forward</button>
+              <button data-walk="back" type="button">Back</button>
+              <button data-walk="left" type="button">Step left</button>
+              <button data-walk="right" type="button">Step right</button>
+              <button data-walk="up" type="button" disabled>Rise</button>
+              <button data-walk="down" type="button" disabled>Descend</button>
+            </div>
+          </div>
+        </div>
+        <aside class="spatial-controls" aria-label="Spatial parameters">
+          <h3>Spatial parameters</h3>
+          <label class="field">Depth interpretation<select id="spatial-projection"></select></label>
+          <div id="spatial-params"></div>
+          <label class="field">Detail seed<input id="spatial-seed" type="number" min="0" max="999999" step="1" value="614"></label>
+          <label class="field">Study display<select id="spatial-display">
+            <option value="clay">Clay model</option><option value="constructivist">Constructivist colour</option>
+            <option value="hierarchy">Hierarchy analysis</option><option value="source">Source mapping</option>
+            <option value="skeleton">Skeleton</option><option value="original">Original collage texture</option>
+          </select></label>
+          <label class="field">Material<select id="spatial-finish"></select></label>
+          <label class="spatial-range" id="spatial-brush-control">Brushwork intensity
+            <output id="spatial-brush-value" for="spatial-brush"></output>
+            <input id="spatial-brush" type="range" min="0" max="1" step=".05" value=".8">
+          </label>
+          <label class="spatial-range">Surface roughness
+            <output for="spatial-roughness"></output>
+            <input id="spatial-roughness" type="range" min=".25" max="1" step=".01" value=".88">
+          </label>
+          <details class="spatial-atmosphere" open>
+            <summary>Atmosphere</summary>
+            <label class="field">Lighting preset<select id="spatial-atmosphere">
+              <option value="daylight">Soft daylight</option><option value="haze">Warm haze</option>
+              <option value="dusk">Blue dusk</option><option value="custom">Custom</option>
+            </select></label>
+            <label class="spatial-range">Mist
+              <output for="spatial-mist"></output><input id="spatial-mist" type="range" min="0" max="1" step=".01">
+            </label>
+            <label class="spatial-range">Light level
+              <output for="spatial-light"></output><input id="spatial-light" type="range" min="0" max="1" step=".01">
+            </label>
+            <label class="spatial-range">Light warmth
+              <output for="spatial-warmth"></output><input id="spatial-warmth" type="range" min="0" max="1" step=".01">
+            </label>
+          </details>
+          <section id="spatial-inspection" aria-label="Editing an element">
+            <h3>Edit an element</h3>
+            <label class="field">Element<select id="spatial-object"></select></label>
+            <div class="spatial-mode" aria-label="Transform handles">
+              <button type="button" data-spatial-transform="translate" aria-pressed="true">Move</button>
+              <button type="button" data-spatial-transform="rotate" aria-pressed="false">Rotate</button>
+              <button type="button" data-spatial-transform="scale" aria-pressed="false">Scale</button>
+            </div>
+            <div id="spatial-coordinates"></div>
+            <button class="button outline" id="spatial-lock" type="button" disabled>Lock element</button>
+            <p class="studio-meta" id="spatial-object-source"></p>
+          </section>
+        </aside>
+      </div>
+      <section class="spatial-sound" aria-labelledby="sound-title">
+        <header class="spatial-heading">
+          <div>
+            <h3 id="sound-title">Spatial sound</h3>
+            <p id="sound-status" class="studio-meta" role="status">Sound is off. Enable sound, then walk toward an emitter to hear it.</p>
+          </div>
+          <button id="sound-toggle" class="button fill" type="button" disabled>Enable sound</button>
+        </header>
+        <div class="sound-grid">
+          <div class="sound-mix" aria-label="Layer volumes">
+            <label class="spatial-range">Master
+              <output id="sound-level-master" for="sound-mix-master"></output>
+              <input id="sound-mix-master" type="range" min="0" max="1" step=".01">
+            </label>
+            <label class="spatial-range">Global ambience
+              <output id="sound-level-global" for="sound-mix-global"></output>
+              <input id="sound-mix-global" type="range" min="0" max="1" step=".01">
+            </label>
+            <label class="spatial-range">Regional zones
+              <output id="sound-level-regional" for="sound-mix-regional"></output>
+              <input id="sound-mix-regional" type="range" min="0" max="1" step=".01">
+            </label>
+            <label class="spatial-range">Local emitters
+              <output id="sound-level-local" for="sound-mix-local"></output>
+              <input id="sound-mix-local" type="range" min="0" max="1" step=".01">
+            </label>
+          </div>
+          <div class="sound-assignment">
+            <div class="sound-source-row">
+              <label class="field">Sound emitter<select id="sound-source"></select></label>
+              <button id="sound-locate" class="button outline" type="button" disabled>Locate element</button>
+            </div>
+            <label class="field">Recording<select id="sound-recording"></select></label>
+            <div class="sound-distance">
+              <meter id="sound-meter" min="0" max="1" value="0" aria-label="Gain by distance"></meter>
+              <output id="sound-gain"></output>
+            </div>
+            <p id="sound-credits" class="studio-meta"></p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <div id="footer"></div>
+  <dialog id="crop-dialog" aria-labelledby="crop-title">
+    <h2 id="crop-title">Crop fragment</h2>
+    <p class="studio-meta">Drag the crop edges or enter an exact rectangle in source pixels.</p>
+    <div id="crop-stage">
+      <img id="crop-image" alt="Full source fragment">
+      <div id="crop-box" aria-label="Crop rectangle">
+        <span data-handle="nw"></span><span data-handle="ne"></span>
+        <span data-handle="sw"></span><span data-handle="se"></span>
+      </div>
+    </div>
+    <div class="crop-fields">
+      <label class="field">Left<input id="crop-x" type="number" min="0" step="1"></label>
+      <label class="field">Top<input id="crop-y" type="number" min="0" step="1"></label>
+      <label class="field">Width<input id="crop-w" type="number" min="1" step="1"></label>
+      <label class="field">Height<input id="crop-h" type="number" min="1" step="1"></label>
+    </div>
+    <div class="actions crop-actions">
+      <button class="button outline" id="reset-crop" type="button">Full image</button>
+      <button class="button outline" id="cancel-crop" type="button">Cancel</button>
+      <button class="button fill" id="apply-crop" type="button">Apply crop</button>
+    </div>
+  </dialog>
+  <script type="module" src="/assets/studio.js"></script>
+</body>
+</html>

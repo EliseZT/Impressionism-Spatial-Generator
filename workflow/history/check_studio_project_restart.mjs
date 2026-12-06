@@ -1,0 +1,78 @@
+import {chromium} from "./phase06-build/node_modules/playwright-core/index.mjs";
+import assert from "node:assert/strict";
+import {readFile,writeFile} from "node:fs/promises";
+const root="work/studio-foundation-review",host="http://127.0.0.1:2100";
+const file=root+"/verification.json";
+const results=JSON.parse(await readFile(file,"utf8"));
+const req=async url=>{
+ const response=await fetch(host+url);assert.ok(response.ok);return await response.json();
+};
+assert.equal(await req("/api/drafts/no-draft-yet"),null);
+const before=await req("/api/projects/"+results.projectId);
+const manual=await req("/api/assets/"+results.manualId);
+const edited=await req("/api/assets/"+results.versionId);
+assert.equal(edited.parentId,manual.id);
+assert.equal(before.collage.layers.length,7);
+const browser=await chromium.launch({headless:true,args:["--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+const page=await browser.newPage({viewport:{width:1480,height:1080},acceptDownloads:true});
+const errors=[];
+page.on("pageerror",error=>errors.push(error.message));
+page.on("response",response=>{if(response.status()>=400)errors.push(response.status()+" "+response.url());});
+page.on("dialog",d=>d.accept());
+const btn=id=>page.locator("#"+id);
+try{
+ await page.goto(host+"/studio/");
+ await page.waitForFunction(()=>!document.querySelector("#export-collage").disabled);
+ await btn("project-open").click();
+ const row=page.locator(".project-row").filter({hasText:before.name});
+ await row.getByRole("button",{name:"Open"}).click();
+ await page.waitForFunction(()=>document.querySelector("#layer-list").children.length===7);
+ assert.equal(await page.locator("#layer-list li").count(),7);
+ const pending=page.waitForEvent("download");
+ await btn("export-collage").click();await (await pending).saveAs(root+"/Editable Harbour Collage.json");
+ const recovered=JSON.parse(await readFile(root+"/Editable Harbour Collage.json","utf8"));
+ assert.deepEqual(recovered.layers,before.collage.layers);
+ await btn("generate-spatial").click();
+ await page.waitForFunction(()=>document.querySelector("#spatial-status").textContent.includes("translated into spatial geometry."));
+ assert.equal(await btn("spatial-display").inputValue(),"artistic");
+ assert.equal(await btn("spatial-camera").inputValue(),"Orthographic");
+ await btn("spatial-walk").click();
+ assert.equal(await btn("spatial-walk").getAttribute("aria-pressed"),"true");
+ await page.keyboard.press("Escape");
+ await page.screenshot({path:root+"/Constructivist Review.png"});
+ await page.locator(".layer-button").nth(2).click();
+ await btn("layer-rotation").fill("34");await btn("layer-rotation").press("Tab");
+ await btn("studio-reference").selectOption({index:2});
+ await btn("studio-audio").selectOption({index:1});
+ await btn("layer-opacity").fill("79");
+ await btn("layer-front").click();
+ await page.waitForFunction(()=>document.querySelector("#project-status").textContent==="Draft saved");
+ await page.reload();
+ await page.waitForFunction(()=>!document.querySelector("#export-collage").disabled);
+ await page.waitForFunction(()=>document.querySelector("#project-status").textContent==="Draft recovered");
+ const again=page.waitForEvent("download");
+ await btn("export-collage").click();await (await again).saveAs(root+"/Draft Check.json");
+ const draft=JSON.parse(await readFile(root+"/Draft Check.json","utf8"));
+ const changed=draft.layers.find(row=>row.instanceId==="harbour-layer-4");
+ assert.equal(changed.transform.angleDegrees,34);
+ assert.equal(changed.transform.opacity,.79);
+ assert.equal(changed.zIndex,5);
+ assert.notEqual(changed.compositionReference.id,before.collage.layers[4].compositionReference.id);
+ assert.notEqual(changed.audioRecommendation.id,before.collage.layers[4].audioRecommendation.id);
+ await page.locator('[data-library="manual"]').click();
+ assert.equal(await page.locator(".asset-card").filter({hasText:manual.name}).count(),1);
+ await page.locator(".asset-card").filter({hasText:manual.name}).getByRole("button",{name:"Edit mask"}).click();
+ assert.equal(await btn("fragment-context").inputValue(),"9");
+ await btn("fragment-cancel").click();
+ await page.setViewportSize({width:390,height:850});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+ assert.deepEqual(errors,[]);
+ results.errors=[];
+ results.checked=["A","B","C","D","E","F (structured local registration)","G","H"];
+ results.restart={projectEditable:true,artisticViewRestored:true,manualOverrideDraftRecovered:true,maskReopened:true,mobileWidth:390};
+ await writeFile(file,JSON.stringify(results,null,2));
+ console.log("C/E: restarted process retained projects, original masks, layer state, audio/reference selections, artistic view, and unsaved edits after reload.");
+}finally{await browser.close();}
+
+
+

@@ -1,0 +1,5 @@
+streamlit>=1.57,<2
+jupyterlab>=4.4,<5
+Pillow>=10,<14
+ultralytics>=8.4.215,<9
+clip @ https://github.com/ultralytics/CLIP/archive/refs/heads/main.zip
