@@ -20,7 +20,16 @@ Open http://127.0.0.1:8765/studio/ if the browser does not open. Use `--port 876
 
 Open **Original Paintings** or **Fragments**, add and arrange layers, then select **Generate 3D space**. Use **Save Project** to keep an editable collage. Use **Dataset Credits** for source links, artwork attribution and recorded licensing. Some secondary studies and review assets require the separately reviewed overlay.
 
-To open the saved experimental projects locally, add `--review-overlay '..\OneDrive_Datasets\Hold_For_Review'` to the setup command. This installs supplementary web media and seeds an empty project store. Existing project stores are preserved. When using an existing store, make a separate copy of `Hold_For_Review/studio-storage` and use `studio/start-studio.py --storage PATH` to point Studio at that copy.
+### Open the saved projects in My Projects
+
+The public dataset starts with an empty project list. The reviewed dataset overlay contains the editable academic project snapshot and its backing assets. To install it separately while preserving your existing project store, run these commands from the repository root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe setup_datasets.py '..\OneDrive_Datasets\Public_Candidate' --review-overlay '..\OneDrive_Datasets\Hold_For_Review' --storage .\studio\studio-data\reviewed-history
+.\.venv\Scripts\python.exe studio/start-studio.py --storage .\studio\studio-data\reviewed-history
+```
+
+Open **My Projects** on the running website. You can edit the recovered projects and use **Save Project** or **Save As**. Reuse the same `--storage` path at every launch to see later saves. Both local stores are ignored by Git. Obtain the review overlay separately from the author or instructor.
 
 ## Workflow and code
 
